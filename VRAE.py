@@ -63,7 +63,7 @@ class LSTMVRAE(Chain):
         q_mean = self.recog_mean( state['h_rec'] )
         q_log_sigma = 0.5 * self.recog_log_sigma( state['h_rec'] )
         # Compute KL divergence based on q_mean and q_log_sigma
-        KLD = -0.0005 * F.sum(1 + q_log_sigma - q_mean**2 - F.exp(q_log_sigma))
+        KLD = -0.0005 * F.sum(1 + 2 * q_log_sigma - q_mean**2 - F.exp(2 * q_log_sigma))
         # Compute as q_mean + noise*exp(q_log_sigma)
         eps = Variable(np.random.normal(0, 1, q_log_sigma.data.shape ).astype(np.float32))
         z   = q_mean + F.exp(q_log_sigma) * eps
